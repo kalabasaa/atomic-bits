@@ -116,28 +116,6 @@ Developing Atomic Bits helped me gain hands-on experience with:
 
 ---
 
-# Installation
-
-```bash
-git clone https://github.com/yourusername/atomic-bits.git
-
-cd atomic-bits
-
-composer install
-
-cp .env.example .env
-
-php artisan key:generate
-
-php artisan migrate
-
-php artisan serve
-```
-
-Configure your PostgreSQL database inside the `.env` file before running the migrations.
-
----
-
 # Database Schema
 
 Current core modules include:
