@@ -1,22 +1,19 @@
-<div align="center">
+ <div align="center">
 
 # Atomic Bits
 
-*A personal productivity and academic collaboration platform built with Laravel.*
+*A personal productivity and academic collaboration platform.*
 
 Atomic Bits was created to help me organize my academic work while giving my classmates and project group members a place to collaborate on shared tasks, deadlines, and projects.
 
 ---
 
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge\&logo=laravel\&logoColor=white)
-![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge\&logo=postgresql\&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge\&logo=php\&logoColor=white)
-![Blade](https://img.shields.io/badge/Blade-F55247?style=for-the-badge\&logo=laravel\&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge\&logo=javascript)
-![Laragon](https://img.shields.io/badge/Laragon-0E83CD?style=for-the-badge)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge\&logo=git\&logoColor=white)
+![Postgres](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 
 </div>
 
@@ -28,7 +25,7 @@ Atomic Bits is a personal productivity platform designed around my daily life as
 
 I built it because I wanted one application where I could organize assignments, school projects, notes, deadlines, and study tasks. As the project evolved, I expanded it into a collaborative platform where classmates and project group members can work together, assign responsibilities, and keep track of progress.
 
-More than a productivity application, Atomic Bits serves as my learning project where I continuously practice software engineering principles and modern Laravel development.
+More than a productivity application, Atomic Bits serves as my learning project where I continuously practice software engineering principles and web development.
 
 ---
 
@@ -36,17 +33,14 @@ More than a productivity application, Atomic Bits serves as my learning project 
 
 <div align="center">
 
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge\&logo=laravel\&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge\&logo=php\&logoColor=white)
-![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge\&logo=postgresql\&logoColor=white)
-![Blade](https://img.shields.io/badge/Blade-F55247?style=for-the-badge\&logo=laravel\&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge\&logo=javascript)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript)
 
-![Laragon](https://img.shields.io/badge/Laragon-0E83CD?style=for-the-badge)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge\&logo=git\&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 
 </div>
 
@@ -62,7 +56,6 @@ More than a productivity application, Atomic Bits serves as my learning project 
 * Deadline tracking
 * Responsive design
 * Secure authentication
-* Modern Laravel architecture
 
 ---
 
@@ -85,15 +78,13 @@ Atomic Bits follows several security practices during development.
 
 Developing Atomic Bits helped me gain hands-on experience with:
 
-* Laravel Framework
+* PHP Web Development
 * MVC Architecture
 * PostgreSQL Database Design
 * Authentication
 * Middleware
-* Routing
-* Migrations
-* Eloquent ORM
-* Blade Templates
+* Database Migrations
+* ORM Concepts
 * Git Version Control
 * Secure Web Development
 * Responsive UI Design
@@ -106,13 +97,13 @@ Developing Atomic Bits helped me gain hands-on experience with:
 
 > Screenshots will be added as the project continues to evolve.
 
-| Signin                     | Dashboard                      |
-| -------------------------- | ------------------------------ |
-| ![](screenshots/signin.png)| ![](screenshots/dashboard.png) |
+| Signin | Dashboard |
+| --- | --- |
+| ![](screenshots/signin.png) | ![](screenshots/dashboard.png) |
 
-| Tasks                      | Calendar                       |
-| -------------------------- | ------------------------------ |
-| ![](screenshots/task.png)  | ![](screenshots/calendar.png)  |
+| Tasks | Calendar |
+| --- | --- |
+| ![](screenshots/task.png) | ![](screenshots/calendar.png) |
 
 ---
 
@@ -143,14 +134,10 @@ The database is designed using PostgreSQL with relational tables and foreign key
 
 ```text
 app/
- ├── Http/
- │    ├── Controllers
- │    ├── Middleware
- │    └── Requests
- │
+ ├── Controllers
+ ├── Middleware
  ├── Models
- ├── Services
- └── Providers
+ └── Services
 
 database/
  ├── migrations
@@ -162,8 +149,6 @@ resources/
  └── js
 
 routes/
- ├── web.php
- └── auth.php
 ```
 
 ---
@@ -173,7 +158,6 @@ routes/
 * [x] User Authentication
 * [x] Task Management
 * [x] PostgreSQL Integration
-* [x] Laravel Migration
 * [ ] Group Collaboration
 * [ ] Shared Kanban Boards
 * [ ] Notifications
@@ -186,7 +170,6 @@ routes/
 
 # License
 
-
 This project is licensed under the Apache License 2.0.
 
 Copyright © 2026 Jhon Renier Tambogon
@@ -194,8 +177,8 @@ Copyright © 2026 Jhon Renier Tambogon
 You are allowed to use, modify, and distribute this project under the terms of the Apache License 2.0. Any distributed copies or substantial portions of this project must include the original copyright notice and license.
 
 For more information, see the full license:
-https://www.apache.org/licenses/LICENSE-2.0
 
+https://www.apache.org/licenses/LICENSE-2.0
 
 ---
 
