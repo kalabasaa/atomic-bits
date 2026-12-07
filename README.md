@@ -1,10 +1,14 @@
+<div align="center">
+
 # Atomic Bits
 
 *A personal productivity and academic collaboration platform built with PHP.*
 
 Atomic Bits is a productivity platform designed to help me organize academic work while providing classmates and project group members with a space to collaborate on shared tasks, deadlines, and projects.
 
-What started as a personal academic organizer evolved into a larger project focused on task management, subject organization, class management, and collaborative workflows.
+</div>
+
+---
 
 ---
 
