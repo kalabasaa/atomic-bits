@@ -1,10 +1,8 @@
 <?php
 
-// ─────────────────────────────────────────────────────────────
+
 // joinclasscontroller.php
 // Handles POST (JSON) — submits a class join request
-// ─────────────────────────────────────────────────────────────
-
 declare(strict_types=1);
 
 
@@ -13,21 +11,21 @@ require_once '../app/utils/session.php';
 
 header('Content-Type: application/json');
 
-// ── Auth guard ────────────────────────────────────────────────
+//  Auth guard 
 if (empty($_SESSION['user_id'])) {
     http_response_code(401);
     echo json_encode(['success' => false, 'message' => 'Unauthenticated.']);
     exit;
 }
 
-// ── Method guard ──────────────────────────────────────────────
+//  Method guard 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['success' => false, 'message' => 'Method not allowed.']);
     exit;
 }
 
-// ── CSRF guard ────────────────────────────────────────────────
+//  CSRF guard 
 $headers = getallheaders();
 $token   = $headers['X-CSRF-Token'] ?? '';
 
@@ -37,7 +35,7 @@ if (!hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
     exit;
 }
 
-// ── Rate limit: 10 join requests per user per hour ────────────
+//  Rate limit: 10 join requests per user per hour 
 $rlKey    = 'join_request_' . $_SESSION['user_id'];
 $rlLimit  = 10;
 $rlWindow = 3600;
@@ -56,7 +54,7 @@ if ($_SESSION[$rlKey]['count'] >= $rlLimit) {
     exit;
 }
 
-// ── Parse body ────────────────────────────────────────────────
+//  Parse body 
 $body = json_decode(file_get_contents('php://input'), true);
 $code = trim($body['code'] ?? '');
 
@@ -66,7 +64,7 @@ if ($code === '' || !preg_match('/^[A-Z0-9\-]{5,32}$/i', $code)) {
     exit;
 }
 
-// ── Process ───────────────────────────────────────────────────
+//  Process 
 try {
     $model  = new JoinClassModel($pdo);
     $userId = (int) $_SESSION['user_id'];

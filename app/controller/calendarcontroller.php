@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     exit;
 }
 
-// ── Rate limit ────────────────────────────────────────────────────
+// Rate limit
 $rl_key    = 'rl_calendar';
 $rl_limit  = 30;
 $rl_window = 60;
@@ -27,14 +27,14 @@ if ($rl['count'] > $rl_limit) {
     exit;
 }
 
-// ── Input ─────────────────────────────────────────────────────────
+//  Input 
 $year  = filter_var($_GET['year']  ?? date('Y'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 2000, 'max_range' => 2100]]);
 $month = filter_var($_GET['month'] ?? date('n'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1,    'max_range' => 12]]);
 
 if ($year  === false) $year  = (int) date('Y');
 if ($month === false) $month = (int) date('n');
 
-// ── Idempotency cache ─────────────────────────────────────────────
+//  Idempotency cache
 $cache_key = "cal_{$year}_{$month}";
 $cache_ttl = 60;
 $cached    = $_SESSION['cache'][$cache_key] ?? null;
@@ -46,7 +46,7 @@ if ($cached && ($now - $cached['ts']) < $cache_ttl) {
     exit;
 }
 
-// ── Build payload (pure date math, no DB) ─────────────────────────
+//  Build payload (pure date math, no DB) 
 $payload = [
     'year'          => $year,
     'month'         => $month,
@@ -58,7 +58,7 @@ $payload = [
     'today_year'    => (int) date('Y'),
 ];
 
-// ── Cache + respond ───────────────────────────────────────────────
+//  Cache + respond 
 $_SESSION['cache'][$cache_key] = ['data' => $payload, 'ts' => $now];
 
 header('Content-Type: application/json');

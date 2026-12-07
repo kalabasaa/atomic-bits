@@ -11,10 +11,8 @@ class ClassModel
         $this->pdo = $pdo;
     }
 
-    // ─────────────────────────────────────────
     // Generate class code
     // Format: BSIT-3.1A-2026
-    // ─────────────────────────────────────────
     private function generateClassCode(
         string $courseCode,
         string $year,
@@ -41,9 +39,8 @@ class ClassModel
         return "{$courseCode}-{$yearNum}.{$semNum}{$blockUp}-{$currentYear}";
     }
 
-    // ─────────────────────────────────────────
+
     // Ensure code is unique
-    // ─────────────────────────────────────────
     private function codeExists(string $code): bool
     {
         $stmt = $this->pdo->prepare(
@@ -53,10 +50,9 @@ class ClassModel
         return (bool) $stmt->fetch();
     }
 
-    // ─────────────────────────────────────────
+
     // Create block + add creator as admin
     // Returns ['id', 'class_code']
-    // ─────────────────────────────────────────
     public function createBlock(
         int    $creatorId,
         string $courseCode,
@@ -108,9 +104,8 @@ class ClassModel
         }
     }
 
-    // ─────────────────────────────────────────
+
     // Get block by id
-    // ─────────────────────────────────────────
     public function getBlockById(int $classId): array|false
     {
         $stmt = $this->pdo->prepare("
@@ -122,9 +117,8 @@ class ClassModel
         $stmt->execute([':id' => $classId]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
-      // ─────────────────────────────────────────
+
     // Find class by code
-    // ─────────────────────────────────────────
     public function getClassByCode(string $code): array|false
     {
         $stmt = $this->pdo->prepare("
@@ -137,9 +131,8 @@ class ClassModel
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
  
-    // ─────────────────────────────────────────
+
     // Check if user is already a member
-    // ─────────────────────────────────────────
     public function isMember(int $classId, int $userId): bool
     {
         $stmt = $this->pdo->prepare("
@@ -151,9 +144,8 @@ class ClassModel
         return (bool) $stmt->fetch();
     }
  
-    // ─────────────────────────────────────────
+
     // Check existing request status
-    // ─────────────────────────────────────────
     public function getRequestStatus(int $classId, int $userId): string|false
     {
         $stmt = $this->pdo->prepare("
@@ -166,9 +158,7 @@ class ClassModel
         return $row ? $row['status'] : false;
     }
  
-    // ─────────────────────────────────────────
     // Submit join request
-    // ─────────────────────────────────────────
     public function submitRequest(int $classId, int $userId): void
     {
         $stmt = $this->pdo->prepare("

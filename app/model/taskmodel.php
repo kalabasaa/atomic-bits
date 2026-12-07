@@ -11,10 +11,9 @@ class TaskModel
         $this->pdo = $db->getConnection();
     }
 
-    /**
-     * Get tasks for calendar grid — user must be a member of the class
-     * Returns day => [tasks] map
-     */
+
+     // Get tasks for calendar grid — user must be a member of the class
+     // Returns day => [tasks] map
     public function getEventsByMonth(int $userId, int $year, int $month): array
     {
         $query = '
@@ -60,10 +59,10 @@ class TaskModel
         return $map;
     }
 
-    /**
-     * Upcoming tasks within N days for sidebar list
-     * Color is derived from priority since subjects has no color_hex
-     */
+
+     // Upcoming tasks within N days for sidebar list
+     // Color is derived from priority since subjects has no color_hex
+
     public function getUpcomingTasks(int $userId, int $days = 7): array
     {
         $query = '

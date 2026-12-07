@@ -3,21 +3,52 @@ $pageTitle = 'Profile';
 $activeNav = 'profile';
 include "../app/view/includes/header.php";
 
+$today = new DateTimeImmutable('today');
+$start = $today->modify('-' . (int)$today->format('w') . ' days')->modify('-52 weeks');
+$todayIdx = (int)$start->diff($today)->days;
+mt_srand(crc32($today->format('Y-m-d')));
+
+$seedStreak = 3;
+$weekdayChance = [0 => 0.35, 1 => 0.75, 2 => 0.8, 3 => 0.92, 4 => 0.8, 5 => 0.7, 6 => 0.4];
+$cells = [];
+$breakUntil = -1;
+
+for ($i = 0; $i < 371; $i++) {
+  $date = $start->modify("+$i days");
+
+  if ($date > $today) { $cells[] = -1; continue; }
+
+  $dow = (int)$date->format('w');
+  $daysAgo = $todayIdx - $i;
+
+  $roll = mt_rand(1, 100);
+  $level = $roll <= 40 ? 1 : ($roll <= 70 ? 2 : ($roll <= 90 ? 3 : 4));
+  if ($dow === 3 && mt_rand(0, 1)) $level = min(4, $level + 1);
+
+  if ($daysAgo < $seedStreak)   { $cells[] = $level; continue; }
+  if ($daysAgo === $seedStreak) { $cells[] = 0; continue; }
+
+  if ($dow === 0 && mt_rand(1, 100) <= 10) $breakUntil = $i + mt_rand(7, 14);
+  if ($i < $breakUntil) { $cells[] = mt_rand(1, 100) <= 12 ? 1 : 0; continue; }
+
+  $wave = 0.75 + 0.25 * sin($i / 23);
+  $cells[] = (mt_rand(1, 100) / 100 <= $weekdayChance[$dow] * $wave) ? $level : 0;
+}
+
+// count the streak from the cells: consecutive active days ending today
+$streak = 0;
+for ($i = $todayIdx; $i >= 0 && $cells[$i] > 0; $i--) {
+  $streak++;
+}
+$streakLabel = $streak . ' ' . ($streak === 1 ? 'day' : 'days');
+
 $stats = [
   ['Classes joined','3'],
   ['Subjects','6'],
   ['Completed tasks','142'],
-  ['Current streak','12 days'],
+  ['Current streak', $streakLabel],
   ['Most active day','Wednesday'],
 ];
-
-// Build a fake 53-week heatmap (371 cells)
-$cells = [];
-for ($i=0;$i<371;$i++) {
-  $r = (int)(sin($i * 0.31) * 2 + 2 + ($i % 7 === 6 ? -1 : 0));
-  if ($r < 0) $r = 0; if ($r > 4) $r = 4;
-  $cells[] = $r;
-}
 ?>
 <div class="page">
   <!-- Hero skeleton -->
@@ -38,7 +69,9 @@ for ($i=0;$i<371;$i++) {
         <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
           <span class="badge badge--primary">Founder</span>
           <span class="badge badge--violet">Top 5%</span>
-          <span class="badge badge--success">12-day streak</span>
+          <?php if ($streak > 0): ?>
+            <span class="badge badge--success"><?= $streak ?>-day streak</span>
+          <?php endif; ?>
         </div>
       </div>
       <a href="#" class="btn btn--secondary">Edit profile</a>
@@ -77,7 +110,7 @@ for ($i=0;$i<371;$i++) {
     </div>
     <div class="heatmap" aria-label="Activity heatmap">
       <?php foreach ($cells as $r): ?>
-        <div class="heatmap__cell heat-<?= $r ?>"></div>
+        <div class="heatmap__cell heat-<?= max($r, 0) ?>"<?= $r < 0 ? ' style="visibility:hidden"' : '' ?>></div>
       <?php endforeach; ?>
     </div>
     <div class="heatmap-legend">

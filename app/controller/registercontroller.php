@@ -6,9 +6,6 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST'){
     header('location: register.php');
     exit();
 }
-
-   
-        
             $username = $_POST['username'];
             $email = $_POST['email'];
             $course_code = $_POST['course'];

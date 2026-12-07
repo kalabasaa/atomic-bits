@@ -10,7 +10,6 @@
 </head>
 <body>
 
-<!-- decorative gradient blobs, fixed to viewport -->
 <div class="bg-blob blob-a" aria-hidden="true"></div>
 <div class="bg-blob blob-b" aria-hidden="true"></div>
 
@@ -45,7 +44,6 @@
 
 <main id="top">
 
-  <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-copy" data-reveal="fade-right">
@@ -65,9 +63,9 @@
       <div class="hero-scene" data-reveal="fade-left">
         <!-- floating task cards behind mascot -->
          
-        <div class="float-card card-1">📌 Finish thesis outline</div>
-        <div class="float-card card-2">✅ Group project — Ch. 4</div>
-        <div class="float-card card-3">🔥 7-day streak</div>
+        <div class="float-card card-1"> Finish thesis outline</div>
+        <div class="float-card card-2"> Group project — Ch. 4</div>
+        <div class="float-card card-3"> 7-day streak</div>
 
         
         <div class="mascot-stage" data-parallax="0.04">
@@ -78,8 +76,8 @@
                 alt="Ghosty coding"
             >
           
-          <span class="desk-prop prop-mug" aria-hidden="true">☕</span>
-          <span class="desk-prop prop-notes" aria-hidden="true">🗒️</span>
+          <span class="desk-prop prop-mug" aria-hidden="true"></span>
+          <span class="desk-prop prop-notes" aria-hidden="true"></span>
           <span class="desk-prop prop-window prop-window-1" aria-hidden="true"></span>
           <span class="desk-prop prop-window prop-window-2" aria-hidden="true"></span>
           <span class="desk-cursor" aria-hidden="true"></span>
@@ -99,9 +97,9 @@
         <span class="zzz z1" aria-hidden="true">z</span>
         <span class="zzz z2" aria-hidden="true">Z</span>
         <span class="zzz z3" aria-hidden="true">z</span>
-        <span class="desk-prop prop-lamp" aria-hidden="true">🛋️</span>
+        <span class="desk-prop prop-lamp" aria-hidden="true"></span>
         <div class="pixel-ghost" data-mood="sleep" data-size="9" aria-hidden="true"></div>
-        <span class="desk-prop prop-book-stack" aria-hidden="true">📚</span>
+        <span class="desk-prop prop-book-stack" aria-hidden="true"></span>
       </div>
 
       <div class="about-copy">
@@ -157,32 +155,32 @@
 
         <div class="features-grid">
           <article class="feature-card" data-reveal="fade-up" data-tilt>
-            <span class="feature-icon">🖱️</span>
+            <span class="feature-icon"></span>
             <h3>Drag-and-drop tasks</h3>
             <p>Move tasks between today, this week, and someday without typing a single status update.</p>
           </article>
           <article class="feature-card" data-reveal="fade-up" data-tilt>
-            <span class="feature-icon">🧑‍🤝‍🧑</span>
+            <span class="feature-icon"></span>
             <h3>Class collaboration</h3>
             <p>Join a class with one code and see what the whole section is working on, instantly.</p>
           </article>
           <article class="feature-card" data-reveal="fade-up" data-tilt>
-            <span class="feature-icon">🗂️</span>
+            <span class="feature-icon"></span>
             <h3>Multi-user workspace</h3>
             <p>Group projects live in one shared board instead of five different chat threads.</p>
           </article>
           <article class="feature-card" data-reveal="fade-up" data-tilt>
-            <span class="feature-icon">🔥</span>
+            <span class="feature-icon"></span>
             <h3>Productivity streaks</h3>
             <p>Small, visible streaks that reward showing up — not just finishing everything at once.</p>
           </article>
           <article class="feature-card" data-reveal="fade-up" data-tilt>
-            <span class="feature-icon">📱</span>
+            <span class="feature-icon"></span>
             <h3>Responsive design</h3>
             <p>Your board, your laptop, the library computer, your phone between classes — same board, everywhere.</p>
           </article>
           <article class="feature-card" data-reveal="fade-up" data-tilt>
-            <span class="feature-icon">🧩</span>
+            <span class="feature-icon"></span>
             <h3>Easy organization</h3>
             <p>Color tags, due dates, and class folders that stay tidy without any extra setup.</p>
           </article>
@@ -199,7 +197,7 @@
 
       <div class="bubble-field">
         <div class="polaroid p-1" data-reveal="fade-up" data-parallax="0.03">
-          <div class="polaroid-photo">🎓</div>
+          <div class="polaroid-photo"></div>
           <p class="polaroid-caption">"My group project finally lives in one place."</p>
           <span class="polaroid-name">— Maia, BS CpE</span>
         </div>
@@ -210,7 +208,7 @@
         </div>
 
         <div class="polaroid p-2" data-reveal="fade-up" data-parallax="0.04">
-          <div class="polaroid-photo">📚</div>
+          <div class="polaroid-photo"></div>
           <p class="polaroid-caption">"Joined my class board in ten seconds."</p>
           <span class="polaroid-name">— Dani, BSIT</span>
         </div>
@@ -221,7 +219,7 @@
         </div>
 
         <div class="polaroid p-3" data-reveal="fade-up" data-parallax="0.03">
-          <div class="polaroid-photo">⚡</div>
+          <div class="polaroid-photo"></div>
           <p class="polaroid-caption">"Drag, drop, done. That's the whole review."</p>
           <span class="polaroid-name">— Theo, BSCS</span>
         </div>

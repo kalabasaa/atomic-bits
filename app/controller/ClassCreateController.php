@@ -1,10 +1,8 @@
 <?php
 
-// ─────────────────────────────────────────────────────────────
+
 // classcreatecontroller.php
 // Handles POST — creates a new block
-// ─────────────────────────────────────────────────────────────
-
 declare(strict_types=1);
 
 
@@ -15,13 +13,13 @@ require_once "../app/utils/session.php";
 
 
 
-// ── Method guard ──────────────────────────────────────────────
+//  Method guard 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: class-create.php');
     exit;
 }
 
-// ── CSRF guard ────────────────────────────────────────────────
+//  CSRF guard 
 if (
     empty($_POST['csrf_token']) ||
     !hash_equals($_SESSION['csrf_token'] ?? '', $_POST['csrf_token'])
@@ -34,7 +32,7 @@ if (
     exit;
 }
 
-// ── Rate limit: 5 blocks per user per hour ────────────────────
+//  Rate limit: 5 blocks per user per hour 
 $rlKey    = 'block_create_' . $_SESSION['user_id'];
 $rlLimit  = 5;
 $rlWindow = 3600;
@@ -56,7 +54,7 @@ if ($_SESSION[$rlKey]['count'] >= $rlLimit) {
     exit;
 }
 
-// ── User must have a course set ───────────────────────────────
+//  User must have a course set 
 if (empty($_SESSION['course_code'])) {
     $_SESSION['flash_msg'] = [
         'type'    => 'error',
@@ -66,7 +64,7 @@ if (empty($_SESSION['course_code'])) {
     exit;
 }
 
-// ── Sanitize & validate ───────────────────────────────────────
+//  Sanitize & validate 
 $block    = trim($_POST['block']    ?? '');
 $year     = trim($_POST['year']     ?? '');
 $semester = trim($_POST['semester'] ?? '');
@@ -103,7 +101,7 @@ if ($errors) {
     exit;
 }
 
-// ── Create block ──────────────────────────────────────────────
+//  Create block 
 try {
     $classModel = new ClassModel($pdo);
 

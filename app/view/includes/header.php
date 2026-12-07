@@ -5,8 +5,7 @@ require_once '../app/utils/session.php';
         exit;
     }
 
-// _header.php — shared layout shell for Atomic-Bits
-// Usage: include __DIR__ . '/_header.php'; before page content, then close </main></div> at end.
+
 if (!isset($pageTitle)) $pageTitle = 'Atomic-Bits';
 if (!isset($activeNav)) $activeNav = '';
 $navItems = [
